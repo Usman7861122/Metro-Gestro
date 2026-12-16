@@ -11,7 +11,7 @@ export default function Header({ menu, logo, phone, bookingUrl }: Props) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [mobileSub, setMobileSub] = useState<string | null>(null);
-  const timer = useRef<number>();
+  const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);

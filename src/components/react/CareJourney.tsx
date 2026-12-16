@@ -42,7 +42,7 @@ export default function CareJourney() {
       {/* wave: desktop and tablet */}
       <svg viewBox="0 0 1000 120" className="hidden h-auto w-full md:block" fill="none" aria-hidden="true">
         <path d={PATH} stroke="#c9a24b" strokeOpacity="0.22" strokeWidth="2" strokeLinecap="round" />
-        <motion.path d={PATH} stroke="#c9a24b" strokeWidth="2.5" strokeLinecap="round" style={{ pathLength: still ? 1 : scrollYProgress }} />
+        <motion.path d={PATH} stroke="#c9a24b" strokeWidth="2.5" strokeLinecap="round" pathLength={still ? 1 : undefined} style={still ? undefined : { pathLength: scrollYProgress }} />
         {stops.map((s) => <Dot key={s.title} s={s} progress={scrollYProgress} still={still} />)}
       </svg>
       <div className="grid gap-8 md:mt-4 md:grid-cols-3">
