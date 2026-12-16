@@ -1,0 +1,29 @@
+---
+import { services } from '../../../data/services';
+interface Props { exclude?: string; title?: string }
+const { exclude, title = 'Other services' } = Astro.props;
+const list = services.filter((s) => s.slug !== exclude);
+---
+
+<section class="bg-[#faf6ea] py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <p class="eyebrow">Our care</p>
+    <h2 class="mt-3 text-3xl font-bold md:text-4xl">{title}</h2>
+    <div class="mt-3 h-px w-16 bg-gold"></div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {list.slice(0, 6).map((s) => (
+        <a href={`/${s.slug}/`} class="group overflow-hidden rounded-md border border-black/10 bg-white transition hover:-translate-y-1 hover:border-gold hover:shadow-xl">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src={s.photos[0]} alt={`${s.name} care at Metropolitan Gastroenterology Consultants`} loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold">{s.name}</h3>
+            <p class="mt-2 text-black/65">{s.card}</p>
+            <span class="mt-4 inline-block text-sm font-bold underline-offset-4 group-hover:underline">Learn more →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="mt-10 text-center"><a href="/services/" class="btn border-ink/30 text-ink hover:border-gold">See all services →</a></div>
+  </div>
+</section>

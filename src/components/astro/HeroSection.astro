@@ -1,0 +1,34 @@
+---
+import HeroWords from '../react/HeroWords';
+import { site, rotatingWords } from '../../data/site';
+---
+
+<section id="hero" class="relative h-screen min-h-[600px] w-full overflow-hidden bg-neutral-800">
+  <!-- video is lifted a little so the doctor and office stay bright -->
+  <video
+    class="absolute inset-0 h-full w-full object-cover [filter:brightness(1.3)_contrast(1.04)_saturate(1.08)]"
+    autoplay muted loop playsinline preload="auto" poster={site.heroPoster} aria-hidden="true"
+  >
+    <source src={site.heroVideo} type="video/mp4" />
+  </video>
+  <!-- light shade only where the text sits (bottom-left) -->
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_0%_100%,rgba(10,10,15,0.85),transparent_75%)]"></div>
+
+  <!-- compact text layer: one real h1 for SEO -->
+  <div class="relative z-10 mx-auto flex h-full max-w-7xl items-end px-5 pb-14 sm:pb-20">
+    <div class="max-w-2xl">
+      <h1>
+        <span class="block text-xs font-semibold uppercase tracking-[0.24em] text-gold-soft drop-shadow-md sm:text-sm">
+          Metropolitan Gastroenterology Consultants
+        </span>
+        <span class="mt-4 block font-serif text-4xl font-semibold leading-[1.12] text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
+          Expert care for <HeroWords client:load words={rotatingWords} />
+        </span>
+      </h1>
+      <div class="mt-8 flex items-center gap-6">
+        <a href={site.bookingUrl} class="btn-appointment">Appointment</a>
+        <a href={`tel:${site.phone.replace(/-/g, '')}`} class="text-base font-semibold text-white drop-shadow underline-offset-4 hover:underline">{site.phone}</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/astro/inner/PageHero.astro';
+import CtaBand from '../components/astro/inner/CtaBand.astro';
+import Stepper from '../components/astro/inner/Stepper.astro';
+import SectionNav from '../components/astro/inner/SectionNav.astro';
+import { site, memberships, achievements, asgeLogos } from '../data/site';
+const nav = [
+  { id: 'meet', label: 'Meet Dr. Gaston' },
+  { id: 'approach', label: 'Our approach' },
+  { id: 'associations', label: 'Associations' },
+  { id: 'awards', label: 'Awards' },
+  { id: 'virtual', label: 'Virtual visits' },
+];
+const facts = [
+  ['25+', 'years treating digestive disease'],
+  ['Northwestern', 'University, where he studied'],
+  ['Cook County', 'Hospital, where he trained'],
+  ['ABIM', 'board certified, internal medicine'],
+];
+const approach = [
+  { title: 'Listen first', text: 'Your story comes before any test or prescription.' },
+  { title: 'Explain clearly', text: 'You get plain answers about what we find and what it means.' },
+  { title: 'Treat the whole person', text: 'Diet, habits and stress are part of your plan, not an afterthought.' },
+  { title: 'Stay with you', text: 'Follow-up, in the office or by telehealth, keeps care on track.' },
+];
+const virtual = ['No travel or waiting room', 'Ideal for follow-up visits', 'Many everyday digestive concerns'];
+---
+
+<BaseLayout title={`About Dr. Darrien Gaston | ${site.name}`} description="Meet Dr. Darrien Gaston, MD, FACP, FACG, a Chicago gastroenterologist with more than 25 years of experience in digestive care and non-surgical weight loss.">
+  <PageHero eyebrow="About us" title="Experienced, personal digestive care in Chicago" lede="Metropolitan Gastroenterology Consultants, led by Dr. Darrien Gaston, offers expert care for digestive health, from colitis and Crohn’s disease to non-surgical weight loss." image="/images/pages/about-1.jpg" imageAlt="Our care team at Metropolitan Gastroenterology Consultants" />
+  <SectionNav items={nav} />
+
+  <!-- meet the doctor -->
+  <section id="meet" class="scroll-mt-32 bg-[#faf6ea] pb-24 pt-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-16 px-5 md:grid-cols-[0.95fr_1.2fr]">
+      <div class="group relative mx-auto w-full max-w-md pb-6 pr-4 md:max-w-none">
+        <div class="absolute bottom-2 right-0 h-[calc(100%-1.5rem)] w-[calc(100%-1rem)] rounded-md border border-gold transition duration-500 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+        <div class="img-square relative overflow-hidden shadow-2xl">
+          <img src={site.doctorPhoto} alt="Dr. Darrien Gaston, gastroenterologist in Chicago" class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105" />
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Meet your doctor</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">Dr. Darrien Gaston, MD, FACP, FACG</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <p class="mt-7 border-l-2 border-gold pl-5 font-serif text-xl leading-relaxed text-black/85 md:text-2xl">Patients often say what they value most is his calm, matter-of-fact way and the time he takes to explain things in plain language.</p>
+        <div class="mt-6 space-y-4 text-lg leading-relaxed text-black/70">
+          <p>Dr. Gaston is a board-certified gastroenterologist with more than 25 years of experience. He treats a wide range of digestive problems, including ulcerative colitis, Crohn’s disease, heartburn, IBS and liver disease.</p>
+          <p>He also has a special focus on obesity as a medical condition and on non-surgical weight loss.</p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href={site.bookingUrl} class="btn-appointment">Book an appointment</a>
+          <a href="/new-patients/" class="btn border-ink/30 text-ink hover:border-gold">New patient guide</a>
+        </div>
+      </div>
+    </div>
+    <div class="mx-auto mt-20 max-w-6xl px-5">
+      <dl class="grid overflow-hidden rounded-md border border-gold/40 bg-white shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+        {facts.map(([big, small]) => (
+          <div class="border-b border-black/10 p-7 text-center last:border-b-0 sm:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:last:border-r-0">
+            <dt class="font-serif text-3xl font-bold text-brand-600">{big}</dt>
+            <dd class="mt-1.5 text-sm text-black/60">{small}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- approach -->
+  <Stepper id="approach" eyebrow="Our approach" title="Modern care, explained simply" text="Every visit follows the same four promises, so you always know where you stand." items={approach} />
+
+  <!-- associations -->
+  <section id="associations" class="scroll-mt-32 bg-white py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="grid items-end gap-6 lg:grid-cols-[1.1fr_1fr]">
+        <div>
+          <p class="eyebrow">Associations</p>
+          <h2 class="mt-3 text-3xl font-bold md:text-5xl">Member of leading medical societies</h2>
+          <div class="mt-4 h-px w-16 bg-gold"></div>
+        </div>
+        <p class="text-lg leading-relaxed text-black/65">Membership means staying current with the latest research and standards in digestive care.</p>
+      </div>
+      <ul class="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-black/10 bg-black/10 md:grid-cols-4">
+        {memberships.map((m) => (
+          <li class="group relative flex h-40 items-center justify-center overflow-hidden bg-white p-6 transition duration-500 hover:bg-[#faf6ea]">
+            <img src={m.src} alt={m.name} class="max-h-full max-w-full object-contain grayscale-[60%] transition duration-500 group-hover:scale-110 group-hover:grayscale-0" loading="lazy" />
+            <span class="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gold transition duration-500 group-hover:scale-x-100"></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- awards -->
+  <section id="awards" class="scroll-mt-32 bg-[#faf6ea] py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="eyebrow">Awards and recognition</p>
+      <h2 class="mt-3 text-3xl font-bold md:text-5xl">Honored for quality and care</h2>
+      <div class="mt-4 h-px w-16 bg-gold"></div>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {achievements.map((a) => (
+          <div class="group relative overflow-hidden rounded-md border border-black/10 bg-white p-8 text-center transition duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-2xl">
+            <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></span>
+            <div class="mx-auto flex h-32 items-center justify-center"><img src={a.logo} alt={a.logoAlt} class="max-h-full object-contain" loading="lazy" /></div>
+            <p class="mt-5 font-serif text-4xl font-bold text-brand-600">{a.year}</p>
+            <h3 class="mt-2 text-xl font-semibold">{a.title}</h3>
+            <p class="mt-2 leading-relaxed text-black/65">{a.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-12 flex flex-wrap items-center justify-center gap-5 rounded-md border border-gold/40 bg-white/60 px-6 py-5">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-black/55">Also recognized by ASGE</span>
+        {asgeLogos.map((l) => <img src={l.src} alt={l.alt} class="h-20 rounded-md bg-white p-2" loading="lazy" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- virtual visits -->
+  <section id="virtual" class="surface-night relative scroll-mt-32 overflow-hidden py-24 text-white">
+    <div class="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-gold/10 blur-3xl"></div>
+    <div class="relative mx-auto grid max-w-6xl items-center gap-16 px-5 lg:grid-cols-[1fr_1.1fr]">
+      <div class="group relative pb-6 pl-4">
+        <div class="absolute bottom-0 left-0 h-[calc(100%-1.5rem)] w-[calc(100%-1rem)] rounded-md border border-gold/60 transition duration-500 group-hover:-translate-x-2 group-hover:translate-y-2"></div>
+        <div class="img-square relative overflow-hidden shadow-2xl">
+          <img src="/images/pages/about-3.jpg" alt="Patient on a video visit with a doctor" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Virtual office visits</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">See the doctor from home</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <p class="mt-6 text-lg leading-relaxed text-white/75">Telehealth is a safe, easy way to talk with Dr. Gaston, especially for follow-up visits and many everyday digestive concerns. Some conditions still need an in-person exam, and we tell you when that is the case.</p>
+        <ul class="mt-7 space-y-3">
+          {virtual.map((v) => (
+            <li class="flex items-center gap-3 text-lg text-white/90">
+              <span class="flex h-7 w-7 items-center justify-center rounded-full border border-gold text-gold"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg></span>{v}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <a href={site.bookingUrl} class="btn-appointment">Book a virtual visit</a>
+          <a href="/new-patients/" class="btn border-white/40 text-white hover:border-gold">New patient guide</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

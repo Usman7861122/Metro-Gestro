@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/astro/inner/PageHero.astro';
+import CtaBand from '../components/astro/inner/CtaBand.astro';
+import { posts, site } from '../data/site';
+const [lead, ...rest] = posts;
+const topics = ['Constipation and belly pain', 'Colitis flares', 'Colonoscopy prep', 'Heartburn and reflux', 'IBS and food triggers', 'Weight loss'];
+---
+
+<BaseLayout title={`Digestive health blog | ${site.name}`} description="Articles on colitis, constipation, colonoscopy and digestive health from Dr. Gaston’s team in Chicago.">
+  <PageHero eyebrow="Blog" title="Digestive health, explained simply" lede="Clear, practical articles from our team about symptoms, tests and treatment." image="/images/pages/blog-1.jpg" imageAlt="Doctor writing health notes at a desk" nearby={false} />
+
+  <section class="bg-[#faf6ea] py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="eyebrow">Latest articles</p>
+      <h2 class="mt-3 text-3xl font-bold md:text-5xl">From our team</h2>
+      <div class="mt-4 h-px w-16 bg-gold"></div>
+
+      <a href={lead.href} class="group mt-12 grid overflow-hidden rounded-md border border-gold/40 bg-white transition duration-300 hover:shadow-2xl lg:grid-cols-[1.2fr_1fr]">
+        <div class="aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[22rem]"><img src={lead.img} alt={lead.title} class="h-full w-full object-cover transition duration-700 group-hover:scale-105" /></div>
+        <div class="flex flex-col justify-center p-8 md:p-12">
+          <span class="w-fit rounded-md border border-gold/60 px-2.5 py-1 text-xs font-semibold uppercase tracking-widest text-brand-600">Latest · {lead.tag}</span>
+          <h3 class="mt-5 text-2xl font-bold leading-snug md:text-3xl">{lead.title}</h3>
+          <p class="mt-4 text-lg leading-relaxed text-black/65">{lead.excerpt}</p>
+          <span class="mt-6 inline-flex items-center gap-2 font-semibold text-brand-600">Read article <span class="transition group-hover:translate-x-1.5">→</span></span>
+        </div>
+      </a>
+
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        {rest.map((p) => (
+          <a href={p.href} class="group grid overflow-hidden rounded-md border border-black/10 bg-white transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-xl sm:grid-cols-[0.9fr_1fr]">
+            <div class="aspect-[4/3] overflow-hidden sm:aspect-auto"><img src={p.img} alt={p.title} loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" /></div>
+            <div class="p-6">
+              <span class="text-xs font-semibold uppercase tracking-widest text-brand-600">{p.tag}</span>
+              <h3 class="mt-2 text-xl font-semibold leading-snug">{p.title}</h3>
+              <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-600">Read article <span class="transition group-hover:translate-x-1.5">→</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-night relative overflow-hidden py-24 text-white">
+    <div class="pointer-events-none absolute -right-32 -top-20 h-96 w-96 rounded-full bg-gold/10 blur-3xl"></div>
+    <div class="relative mx-auto grid max-w-6xl items-center gap-16 px-5 lg:grid-cols-2">
+      <div class="grid grid-cols-2 gap-5">
+        <div class="img-square overflow-hidden border border-gold/40 shadow-2xl"><img src="/images/pages/blog-2.jpg" alt="Healthy food for digestive wellness" loading="lazy" class="h-full w-full object-cover" /></div>
+        <div class="img-square mt-12 overflow-hidden border border-gold/40 shadow-2xl"><img src="/images/pages/blog-3.jpg" alt="Person reading about health on a tablet" loading="lazy" class="h-full w-full object-cover" /></div>
+      </div>
+      <div>
+        <p class="eyebrow">Topics we cover</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">Questions our patients ask</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <ul class="mt-8 flex flex-wrap gap-3">
+          {topics.map((t) => <li class="rounded-md border border-white/25 bg-white/[0.06] px-4 py-2.5 text-white/90 transition hover:border-gold hover:text-gold-soft">{t}</li>)}
+        </ul>
+        <p class="mt-8 text-white/70">Looking for guides on tests and conditions? Visit <a href="/patient-education/" class="font-semibold text-gold-soft underline underline-offset-4">Patient education</a>.</p>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

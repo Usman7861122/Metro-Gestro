@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", ui-serif, Georgia, serif;
+  --font-heading: "Lora", ui-serif, Georgia, serif;
+  --color-brand-50: #faf6ea;
+  --color-brand-500: #c9a24b;
+  --color-brand-600: #a8832f;
+  --color-ink: #0a0a0f;
+  --color-navy: #0e1424;
+  --color-gold: #c9a24b;
+  --color-gold-soft: #e8d49a;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-ink antialiased; }
+.gold-text { background: linear-gradient(90deg,#e8d49a,#c9a24b,#e8d49a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.eyebrow { @apply text-xs font-semibold uppercase tracking-[0.25em]; color: var(--color-gold); }
+.card-flip { perspective: 1000px; }
+.card-flip .inner { transition: transform .7s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+.card-flip:hover .inner, .card-flip:focus-within .inner, .card-flip:focus .inner { transform: rotateY(180deg); }
+.card-flip .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.card-flip .back { transform: rotateY(180deg); }
+.parallax { background-attachment: fixed; background-position: center; background-size: cover; }
+@media (max-width: 1024px), (hover: none) { .parallax { background-attachment: scroll; } }
+@keyframes spot { 0%,100% { opacity:.35 } 50% { opacity:.7 } }
+
+/* Typography: Lora (headings) + Source Sans 3 (body) */
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
+
+/* ===== Design standards ===== */
+
+/* Images: square (1:1) with slightly rounded edges */
+.img-square {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 0.375rem; /* slightly rounded */
+}
+
+/* Buttons: sleek thin border, slightly rounded edges */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid rgb(0 0 0 / 0.85);
+  border-radius: 0.375rem;
+  background: transparent;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+.btn:hover { background: var(--color-ink); color: #fff; }
+.btn:active { transform: scale(0.98); }
+
+/* Appointment button: animated border + glare sweep */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.btn-appointment {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.8rem;
+  border: 1.5px solid transparent;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  /* inner fill + rotating gradient border */
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) padding-box,
+    conic-gradient(from var(--angle), transparent 0%, var(--color-brand-500) 20%, #fff 30%, var(--color-brand-500) 40%, transparent 55%) border-box;
+  animation: border-spin 3s linear infinite;
+}
+.btn-appointment::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  transform: skewX(-20deg);
+  animation: glare 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes border-spin { to { --angle: 360deg; } }
+@keyframes glare {
+  0%, 60% { left: -75%; }
+  100% { left: 135%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-appointment, .btn-appointment::after { animation: none; }
+}
+
+/* Bigger Appointment button inside the hero */
+#hero .btn-appointment { padding: 1rem 2.2rem; font-size: 1.0625rem; }
+
+/* Testimonials layout (explicit so columns never collapse) */
+.testi-grid { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+@media (min-width: 1024px) { .testi-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+
+/* Softer dark surface: deep blue with light, instead of solid black */
+.surface-night {
+  background:
+    radial-gradient(60% 50% at 88% 0%, rgba(201,162,75,.18), transparent 70%),
+    radial-gradient(55% 60% at 0% 100%, rgba(96,128,200,.25), transparent 70%),
+    linear-gradient(160deg, #263556 0%, #1b2742 55%, #22315a 100%);
+}
+.surface-night-soft {
+  background:
+    radial-gradient(50% 60% at 100% 100%, rgba(201,162,75,.12), transparent 70%),
+    linear-gradient(180deg, #1f2d4b 0%, #18233b 100%);
+}

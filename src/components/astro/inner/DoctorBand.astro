@@ -1,0 +1,27 @@
+---
+import { site } from '../../../data/site';
+const tel = `tel:${site.phone.replace(/-/g, '')}`;
+---
+
+<section class="bg-[#faf6ea] py-20">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[15rem_1fr] md:gap-14">
+    <div class="group relative mx-auto w-full max-w-[15rem]">
+      <div class="absolute -bottom-3 -right-3 h-full w-full rounded-md border border-gold transition duration-500 group-hover:translate-x-1.5 group-hover:translate-y-1.5"></div>
+      <div class="relative aspect-square overflow-hidden rounded-md bg-white shadow-lg">
+        <img src={site.doctorPhoto} alt="Dr. Darrien Gaston, gastroenterologist in Chicago" loading="lazy" class="h-full w-full object-cover object-top" />
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow">Your doctor</p>
+      <h2 class="mt-3 text-3xl font-bold md:text-4xl">Dr. Darrien Gaston, MD, FACP, FACG</h2>
+      <div class="mt-3 h-px w-16 bg-gold"></div>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-black/70">
+        Dr. Gaston has treated digestive disease for more than 25 years. He studied at Northwestern University, completed his fellowship at Cook County Hospital and is board certified by the American Board of Internal Medicine.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-4">
+        <a href="/about/#meet" class="btn border-ink/30 text-ink hover:border-gold">Meet Dr. Gaston</a>
+        <a href={tel} class="btn border-ink/30 text-ink hover:border-gold">Call {site.phone}</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+import { site, hours } from '../../data/site';
+const q = encodeURIComponent(site.address.join(', '));
+---
+
+<section id="location" class="relative overflow-hidden bg-[#faf6ea] py-24 text-ink">
+  <div class="mx-auto max-w-6xl px-5">
+    <p class="eyebrow">Our location</p>
+    <h2 class="mt-3 max-w-2xl text-3xl font-bold md:text-4xl">Find us on South Western Avenue</h2>
+    <div class="mt-3 h-px w-16 bg-gold"></div>
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-[1fr_1.5fr]">
+      <div class="rounded-md surface-night p-8 text-white">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Address</p>
+        <p class="mt-2 text-xl">{site.address[0]}<br />{site.address[1]}</p>
+        <p class="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-gold">Office hours</p>
+        <dl class="mt-2 divide-y divide-white/10">
+          {hours.map((h) => (
+            <div class="flex justify-between py-2.5">
+              <dt class="text-white/70">{h.day}</dt>
+              <dd class={h.time === 'Closed' ? 'text-white/40' : 'font-semibold text-gold-soft'}>{h.time}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="btn mt-8 border-gold/60 text-white hover:border-gold" href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noopener">Get directions →</a>
+      </div>
+
+      <div class="relative min-h-[380px] overflow-hidden rounded-md border border-gold/40 shadow-xl">
+        <iframe
+          title="Map to Metropolitan Gastroenterology Consultants"
+          class="absolute inset-0 h-full w-full [filter:grayscale(1)_contrast(1.05)] transition duration-500 hover:[filter:none]"
+          loading="lazy"
+          src={`https://www.google.com/maps?q=${q}&output=embed`}
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>

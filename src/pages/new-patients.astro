@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/astro/inner/PageHero.astro';
+import CtaBand from '../components/astro/inner/CtaBand.astro';
+import Stepper from '../components/astro/inner/Stepper.astro';
+import SectionNav from '../components/astro/inner/SectionNav.astro';
+import { site, insurers, hours } from '../data/site';
+const tel = `tel:${site.phone.replace(/-/g, '')}`;
+const bring = ['Photo ID', 'Insurance card (and referral, if your plan needs one)', 'A list of your medicines and doses', 'Past test results or records, if you have them', 'A list of your questions and symptoms'];
+const steps = [
+  { title: 'Book your visit', text: 'Call us or book online. Tell us what is bothering you, so we can plan enough time.' },
+  { title: 'Prepare', text: 'Gather the items on the checklist. Write down when your symptoms started and what makes them better or worse.' },
+  { title: 'Meet Dr. Gaston', text: 'We talk through your history, examine you and explain what we think is going on.' },
+  { title: 'Make a plan', text: 'You leave knowing your next steps, whether that is a test, a medicine or a follow-up.' },
+];
+const nav = [
+  { id: 'prepare', label: 'What to bring' },
+  { id: 'visit', label: 'Your first visit' },
+  { id: 'insurance', label: 'Insurance' },
+];
+---
+
+<BaseLayout title={`New patients | ${site.name}`} description="What to bring, what to expect and how to prepare for your first visit with Dr. Gaston in Chicago.">
+  <PageHero eyebrow="Patient information" crumb="New patients" title="Welcome. Here is how your first visit works" lede="We want your first visit to feel calm and clear. Here is what to bring, what to expect and how we help you get ready." image="/images/pages/new-patients-1.jpg" imageAlt="Friendly front desk welcoming a new patient" />
+  <SectionNav items={nav} />
+
+  <!-- checklist + hours -->
+  <section id="prepare" class="scroll-mt-32 bg-[#faf6ea] py-24">
+    <div class="mx-auto grid max-w-6xl items-stretch gap-8 px-5 lg:grid-cols-[1.25fr_1fr]">
+      <div class="relative overflow-hidden rounded-md border border-gold/40 bg-white p-8 shadow-sm md:p-10">
+        <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></span>
+        <p class="eyebrow">Checklist</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-4xl">What to bring</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <ul class="mt-8 space-y-4">
+          {bring.map((b) => (
+            <li class="flex items-start gap-4 text-lg text-black/80">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded border border-gold text-gold"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg></span>{b}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-8 rounded-md bg-[#faf6ea] p-4 text-sm text-black/65">Please arrive about 15 minutes early, so we can finish check-in without rushing.</p>
+      </div>
+
+      <div class="surface-night rounded-md border border-gold/30 p-8 text-white md:p-10">
+        <p class="eyebrow">Office hours</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-4xl">When to visit</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <dl class="mt-7 divide-y divide-white/10">
+          {hours.map((h) => (
+            <div class="flex justify-between py-3"><dt class="text-white/70">{h.day}</dt><dd class={h.time === 'Closed' ? 'text-white/40' : 'font-semibold text-gold-soft'}>{h.time}</dd></div>
+          ))}
+        </dl>
+        <p class="mt-5 text-sm text-white/60">{site.address[0]}, {site.address[1]}</p>
+        <a href={tel} class="btn mt-6 border-white/40 text-white hover:border-gold">Call {site.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- the visit -->
+  <Stepper id="visit" eyebrow="Your first visit" title="Four simple steps" text="From the first phone call to your plan, here is what happens." items={steps} />
+
+  <!-- insurance -->
+  <section id="insurance" class="scroll-mt-32 bg-white py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-16 px-5 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <p class="eyebrow">Insurance</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">We accept many plans</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <p class="mt-6 text-lg leading-relaxed text-black/70">We work with major insurers, and our team will check your benefits before your visit so there are no surprises. If you do not see your plan, call us and ask.</p>
+        <ul class="mt-9 grid grid-cols-3 gap-px overflow-hidden rounded-md border border-black/10 bg-black/10 sm:grid-cols-4">
+          {insurers.map((i) => <li class="flex h-24 items-center justify-center bg-white p-3 transition hover:bg-[#faf6ea]"><img src={i.src} alt={i.name} class="max-h-full max-w-full object-contain" loading="lazy" /></li>)}
+        </ul>
+      </div>
+      <div class="group relative pb-6 pr-4">
+        <div class="absolute bottom-2 right-0 h-[calc(100%-1.5rem)] w-[calc(100%-1rem)] rounded-md border border-gold transition duration-500 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+        <div class="img-square relative overflow-hidden shadow-2xl">
+          <img src="/images/pages/new-patients-3.jpg" alt="Patient completing check-in paperwork" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+        </div>
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Ready for your first visit?" text="Book in person or by telehealth. We will take it from there." />
+</BaseLayout>

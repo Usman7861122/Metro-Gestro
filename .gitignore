@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.env
+.DS_Store
+public/video/
+_to_delete/

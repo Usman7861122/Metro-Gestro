@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/astro/inner/PageHero.astro';
+import CtaBand from '../components/astro/inner/CtaBand.astro';
+import SectionNav from '../components/astro/inner/SectionNav.astro';
+import { services } from '../data/services';
+import { site, insurers } from '../data/site';
+const featured = new Set([0, 5]);
+const nav = [
+  { id: 'how', label: 'How we work' },
+  { id: 'all', label: 'All services' },
+  { id: 'insurance', label: 'Insurance' },
+];
+---
+
+<BaseLayout title={`Gastroenterology services in Chicago | ${site.name}`} description="Heartburn, weight loss, hemorrhoids, hepatitis, IBS, ulcerative colitis, Crohn’s disease and colonoscopy with Dr. Darrien Gaston in Chicago.">
+  <PageHero eyebrow="Our services" title="Complete digestive care, close to home" lede="From heartburn to colonoscopy and non-surgical weight loss, Dr. Gaston offers expert, personal care for the whole digestive system." image="/images/pages/services-1.jpg" imageAlt="Gastroenterology care at our Chicago office" />
+  <SectionNav items={nav} />
+
+  <section id="how" class="scroll-mt-32 bg-[#faf6ea] py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-16 px-5 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <p class="eyebrow">How we work</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">Care that starts with listening</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <p class="mt-7 border-l-2 border-gold pl-5 font-serif text-xl leading-relaxed text-black/85 md:text-2xl">Every plan starts with your story, your symptoms and your goals.</p>
+        <div class="mt-6 space-y-4 text-lg leading-relaxed text-black/70">
+          <p>For more than 25 years, Dr. Darrien Gaston has helped patients across Chicago with problems of the stomach, bowel and liver.</p>
+          <p>We combine modern tools with plain-language explanations, so you always know what we are doing and why. Most care is in our Beverly office, and many follow-up visits can be done by telehealth.</p>
+        </div>
+      </div>
+      <div class="group relative pb-6 pr-4">
+        <div class="absolute bottom-2 right-0 h-[calc(100%-1.5rem)] w-[calc(100%-1rem)] rounded-md border border-gold transition duration-500 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+        <div class="img-square relative overflow-hidden shadow-2xl">
+          <img src="/images/pages/services-2.jpg" alt="Doctor discussing treatment options with a patient" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="all" class="surface-night relative scroll-mt-32 overflow-hidden py-24 text-white">
+    <div class="pointer-events-none absolute -left-32 top-20 h-96 w-96 rounded-full bg-gold/10 blur-3xl"></div>
+    <div class="relative mx-auto max-w-6xl px-5">
+      <p class="eyebrow">All services</p>
+      <h2 class="mt-3 text-3xl font-bold md:text-5xl">Choose the care you need</h2>
+      <div class="mt-4 h-px w-16 bg-gold"></div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((s, i) => (
+          <a href={`/${s.slug}/`} class={`group relative block overflow-hidden rounded-md border border-gold/40 ${featured.has(i) ? 'min-h-[22rem] lg:col-span-2' : 'min-h-[22rem]'}`}>
+            <img src={s.photos[0]} alt={s.name} loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0e1424]/95 via-[#0e1424]/55 to-[#0e1424]/10 transition group-hover:from-[#18233b]/95"></div>
+            <div class="absolute inset-x-0 bottom-0 p-7">
+              <div class="mb-3 h-px w-10 bg-gold transition-all duration-500 group-hover:w-20"></div>
+              <h3 class={`font-semibold ${featured.has(i) ? 'text-3xl' : 'text-2xl'}`}>{s.name}</h3>
+              <p class="mt-2 max-w-md text-white/80">{s.card}</p>
+              <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold-soft">Learn more <span class="transition group-hover:translate-x-1.5">→</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="insurance" class="scroll-mt-32 bg-white py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-16 px-5 lg:grid-cols-[1fr_1.1fr]">
+      <div class="group relative pb-6 pl-4">
+        <div class="absolute bottom-2 left-0 h-[calc(100%-1.5rem)] w-[calc(100%-1rem)] rounded-md border border-gold transition duration-500 group-hover:-translate-x-2 group-hover:translate-y-2"></div>
+        <div class="img-square relative overflow-hidden shadow-2xl">
+          <img src="/images/pages/services-3.jpg" alt="Welcoming reception area at our clinic" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Insurance and billing</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">We work with most major plans</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <p class="mt-6 text-lg leading-relaxed text-black/70">We accept many insurance plans, and our team will check your benefits before your visit. Call us if you are not sure about your coverage.</p>
+        <ul class="mt-8 grid grid-cols-3 gap-px overflow-hidden rounded-md border border-black/10 bg-black/10">
+          {insurers.slice(0, 6).map((i) => (
+            <li class="flex h-24 items-center justify-center bg-white p-3 transition hover:bg-[#faf6ea]"><img src={i.src} alt={i.name} class="max-h-full max-w-full object-contain" loading="lazy" /></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/astro/inner/PageHero.astro';
+import CtaBand from '../components/astro/inner/CtaBand.astro';
+import ServicesGrid from '../components/astro/inner/ServicesGrid.astro';
+import Stepper from '../components/astro/inner/Stepper.astro';
+import SectionNav from '../components/astro/inner/SectionNav.astro';
+import DoctorBand from '../components/astro/inner/DoctorBand.astro';
+import { services } from '../data/services';
+import { site } from '../data/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s: svc } = Astro.props;
+const tel = `tel:${site.phone.replace(/-/g, '')}`;
+const [lead, ...rest] = svc.whatIs.text;
+const nav = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'who', label: 'Good to know' },
+  { id: 'benefits', label: 'Your care' },
+  { id: 'process', label: 'The process' },
+  { id: 'faq', label: 'Questions' },
+];
+---
+
+<BaseLayout title={`${svc.title} | ${site.name}`} description={svc.lede}>
+  <PageHero eyebrow={svc.name} crumb={svc.name} title={svc.title} lede={svc.lede} image={svc.photos[0]} imageAlt={`${svc.name} care with Dr. Darrien Gaston in Chicago`} />
+  <SectionNav items={nav} />
+
+  <!-- 1. overview -->
+  <section id="overview" class="scroll-mt-32 bg-[#faf6ea] py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-16 px-5 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <p class="eyebrow">Overview</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">{svc.whatIs.title}</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <p class="mt-7 border-l-2 border-gold pl-5 font-serif text-xl leading-relaxed text-black/85 md:text-2xl">{lead}</p>
+        <div class="mt-6 space-y-4 text-lg leading-relaxed text-black/70">
+          {rest.map((t) => <p>{t}</p>)}
+        </div>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <a href={site.bookingUrl} class="btn-appointment">Book an appointment</a>
+          <a href={tel} class="btn border-ink/30 text-ink hover:border-gold">Call {site.phone}</a>
+        </div>
+      </div>
+      <div class="group relative pb-8 pr-4">
+        <div class="absolute bottom-4 right-0 h-[calc(100%-2rem)] w-[calc(100%-1rem)] rounded-md border border-gold transition duration-500 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+        <div class="img-square relative overflow-hidden shadow-2xl">
+          <img src={svc.photos[1]} alt={`Patient care for ${svc.name.toLowerCase()} at our Beverly office`} loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+        </div>
+        <div class="absolute -bottom-0 -left-4 flex items-center gap-3 rounded-md border border-gold/40 bg-white px-4 py-3 shadow-xl md:-left-8">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-gold">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10Z" /></svg>
+          </span>
+          <span class="text-sm leading-tight"><strong class="block font-serif text-base">Personal care</strong><span class="text-black/60">In our office or by video</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. is it right for you -->
+  <section id="who" class="surface-night relative scroll-mt-32 overflow-hidden py-24 text-white">
+    <div class="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl"></div>
+    <div class="relative mx-auto grid max-w-6xl items-start gap-14 px-5 lg:grid-cols-[0.9fr_1.2fr]">
+      <div class="relative">
+        <div class="img-square overflow-hidden border border-gold/40 shadow-2xl">
+          <img src={svc.photos[2]} alt={`Understanding ${svc.name.toLowerCase()} with your gastroenterologist`} loading="lazy" class="h-full w-full object-cover" />
+        </div>
+        <div class="absolute -right-3 -top-3 hidden h-24 w-24 rounded-md border-r border-t border-gold md:block"></div>
+        <div class="absolute -bottom-3 -left-3 hidden h-24 w-24 rounded-md border-b border-l border-gold md:block"></div>
+      </div>
+      <div>
+        <p class="eyebrow">Good to know</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">{svc.right.title}</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <p class="mt-6 text-lg leading-relaxed text-white/80">{svc.right.text}</p>
+        <div class="mt-9 grid gap-5 sm:grid-cols-2">
+          {[svc.right.listA, svc.right.listB].map((l, idx) => (
+            <div class="rounded-md border border-white/15 bg-white/[0.06] p-6 transition hover:border-gold/50">
+              <div class="flex items-center gap-3">
+                <span class="flex h-9 w-9 items-center justify-center rounded-md border border-gold/60 text-gold-soft">
+                  {idx === 0 ? (
+                    <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4 3 20h18L12 4Z" /><path d="M12 10v4M12 17h.01" /></svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4" /></svg>
+                  )}
+                </span>
+                <h3 class="text-lg font-semibold text-gold-soft">{l.title}</h3>
+              </div>
+              <ul class="mt-5 space-y-3">
+                {l.items.map((i) => (
+                  <li class="flex gap-3 text-white/85"><span class="mt-2.5 h-px w-4 shrink-0 bg-gold"></span>{i}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. benefits (bento) -->
+  <section id="benefits" class="scroll-mt-32 bg-white py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="eyebrow">Why choose us</p>
+          <h2 class="mt-3 max-w-2xl text-3xl font-bold md:text-5xl">What you can expect from your care</h2>
+          <div class="mt-4 h-px w-16 bg-gold"></div>
+        </div>
+      </div>
+      <div class="mt-12 grid gap-5 lg:grid-cols-[1.1fr_1fr]">
+        <div class="surface-night relative flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-md border border-gold/30 p-9 text-white md:p-11">
+          <svg viewBox="0 0 24 24" class="pointer-events-none absolute -bottom-10 -right-8 h-72 w-72 text-gold/10" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+          <div class="relative">
+            <span class="eyebrow">Our focus</span>
+            <h3 class="mt-4 text-3xl font-bold md:text-4xl">{svc.benefits[0].title}</h3>
+            <p class="mt-4 max-w-md text-lg leading-relaxed text-white/75">{svc.benefits[0].text}</p>
+          </div>
+          <a href={site.bookingUrl} class="group relative mt-8 inline-flex w-fit items-center gap-2 font-semibold text-gold-soft">
+            Book an appointment <span class="transition group-hover:translate-x-1">→</span>
+          </a>
+        </div>
+        <div class="grid gap-5">
+          {svc.benefits.slice(1).map((b) => (
+            <div class="group flex gap-5 rounded-md border border-black/10 bg-[#faf6ea]/60 p-6 transition duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-white hover:shadow-xl">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-gold text-gold transition group-hover:bg-gold group-hover:text-white">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+              </span>
+              <div>
+                <h3 class="text-xl font-semibold">{b.title}</h3>
+                <p class="mt-1.5 leading-relaxed text-black/65">{b.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. process -->
+  <Stepper id="process" title={svc.steps.title} text={svc.steps.text} items={svc.steps.items} />
+
+  <!-- 5. faq -->
+  <section id="faq" class="scroll-mt-32 bg-white py-24">
+    <div class="mx-auto grid max-w-6xl gap-14 px-5 lg:grid-cols-[1fr_1.5fr]">
+      <div class="lg:sticky lg:top-40 lg:self-start">
+        <p class="eyebrow">Questions</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">Common questions</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <div class="mt-8 rounded-md border border-gold/40 bg-[#faf6ea] p-6">
+          <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8h.01M11 12h1v5h1" /></svg>
+            Important
+          </p>
+          <p class="mt-3 leading-relaxed text-black/75">{svc.note}</p>
+        </div>
+        <div class="surface-night mt-5 rounded-md p-6 text-white">
+          <p class="font-serif text-xl font-semibold">Still have a question?</p>
+          <p class="mt-1.5 text-white/70">Our team is happy to help you in plain words.</p>
+          <a href={tel} class="btn mt-5 border-white/40 text-white hover:border-gold">Call {site.phone}</a>
+        </div>
+      </div>
+      <div class="space-y-3" data-faq>
+        {svc.faqs.map((f) => (
+          <details class="group rounded-md border border-black/10 bg-white transition open:border-gold/60 open:bg-[#faf6ea] open:shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold text-xl leading-none text-gold transition group-open:rotate-45 group-open:bg-gold group-open:text-white">+</span>
+            </summary>
+            <p class="px-6 pb-6 text-lg leading-relaxed text-black/70">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <DoctorBand />
+  <CtaBand />
+  <ServicesGrid exclude={svc.slug} />
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq]').forEach((wrap) => {
+    const items = [...wrap.querySelectorAll<HTMLDetailsElement>('details')];
+    items.forEach((d) => d.addEventListener('toggle', () => {
+      if (d.open) items.forEach((o) => { if (o !== d) o.open = false; });
+    }));
+  });
+</script>

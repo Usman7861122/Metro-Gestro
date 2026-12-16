@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/astro/inner/PageHero.astro';
+import CtaBand from '../components/astro/inner/CtaBand.astro';
+import SectionNav from '../components/astro/inner/SectionNav.astro';
+import { stories } from '../data/pages';
+import { site } from '../data/site';
+const featured = stories.find((s) => s.big === '145 lb') ?? stories[0];
+const others = stories.filter((s) => s !== featured);
+const programs = [
+  { href: '/orbera-weight-loss/', name: 'Orbera', text: 'A gastric balloon placed without surgery' },
+  { href: '/aspire-weight-loss/', name: 'Aspire', text: 'A supervised non-surgical program' },
+  { href: '/obalon/', name: 'Obalon', text: 'A swallowable balloon approach' },
+];
+const nav = [
+  { id: 'belief', label: 'Our belief' },
+  { id: 'results', label: 'Patient stories' },
+  { id: 'programs', label: 'Our programs' },
+];
+---
+
+<BaseLayout title={`Weight loss success stories | ${site.name}`} description="Real weight loss results from Dr. Gaston’s patients in Chicago, with Orbera and supervised non-surgical weight loss programs.">
+  <PageHero eyebrow="Patient information" crumb="Success stories" title="Real people. Real weight loss" lede="We believe obesity is a disease, and that you deserve medical care, not judgment. These are some of the results our patients have reached." image="/images/pages/weight-loss-success-stories-1.jpg" imageAlt="Smiling patient celebrating weight loss progress" />
+  <SectionNav items={nav} />
+
+  <section id="belief" class="scroll-mt-32 bg-[#faf6ea] py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-16 px-5 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <p class="eyebrow">Our belief</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">Committed to your health and wellness</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <p class="mt-7 border-l-2 border-gold pl-5 font-serif text-xl leading-relaxed text-black/85 md:text-2xl">Obesity is not a lack of willpower. It is a medical condition, and it can be treated.</p>
+        <div class="mt-6 space-y-4 text-lg leading-relaxed text-black/70">
+          <p>Dr. Gaston’s programs combine supervised, non-surgical options with eating coaching and regular follow-up.</p>
+          <p>Every person here started with a first conversation. Their stories show what steady support can do.</p>
+        </div>
+      </div>
+      <div class="group relative pb-6 pr-4">
+        <div class="absolute bottom-2 right-0 h-[calc(100%-1.5rem)] w-[calc(100%-1rem)] rounded-md border border-gold transition duration-500 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+        <div class="img-square relative overflow-hidden shadow-2xl">
+          <img src="/images/pages/weight-loss-success-stories-2.jpg" alt="Woman measuring her waist with a smile" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="surface-night relative scroll-mt-32 overflow-hidden py-24 text-white">
+    <div class="pointer-events-none absolute -left-32 -top-20 h-96 w-96 rounded-full bg-gold/10 blur-3xl"></div>
+    <div class="relative mx-auto max-w-6xl px-5">
+      <p class="eyebrow">Results</p>
+      <h2 class="mt-3 text-3xl font-bold md:text-5xl">Stories from our patients</h2>
+      <div class="mt-4 h-px w-16 bg-gold"></div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="group relative flex flex-col justify-between overflow-hidden rounded-md border border-gold/40 bg-white/[0.07] p-9 sm:col-span-2 lg:row-span-2 md:p-12">
+          <svg viewBox="0 0 24 24" class="pointer-events-none absolute -bottom-12 -right-10 h-80 w-80 text-gold/10" fill="none" stroke="currentColor" stroke-width="0.8" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6.5" /><circle cx="12" cy="12" r="3" /></svg>
+          <div class="relative">
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Featured story</p>
+            <p class="gold-text mt-5 font-serif text-8xl font-bold leading-none md:text-9xl">{featured.big}</p>
+            <p class="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/55">Lost</p>
+          </div>
+          <div class="relative mt-10">
+            <p class="max-w-md font-serif text-2xl leading-snug text-white/90">{featured.text}</p>
+            <p class="mt-5 flex items-center gap-3 font-semibold text-gold-soft"><span class="flex h-9 w-9 items-center justify-center rounded-full border border-gold/60 font-serif">{featured.who[0]}</span>{featured.who}</p>
+          </div>
+        </div>
+        {others.map((s) => (
+          <div class="group relative overflow-hidden rounded-md border border-white/15 bg-white/[0.06] p-7 transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-white/[0.09]">
+            <span class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 transition group-hover:opacity-100"></span>
+            <p class="gold-text font-serif text-5xl font-bold">{s.big}</p>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/50">Lost</p>
+            <p class="mt-4 leading-relaxed text-white/80">{s.text}</p>
+            <p class="mt-4 flex items-center gap-2.5 text-sm font-semibold text-gold-soft"><span class="flex h-7 w-7 items-center justify-center rounded-full border border-gold/50 font-serif text-xs">{s.who[0]}</span>{s.who}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 text-sm text-white/60">Individual results vary. These stories are shared with patient permission and are not a promise of results.</p>
+    </div>
+  </section>
+
+  <section id="programs" class="scroll-mt-32 bg-white py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="grid items-end gap-6 lg:grid-cols-[1.1fr_1fr]">
+        <div>
+          <p class="eyebrow">Our programs</p>
+          <h2 class="mt-3 text-3xl font-bold md:text-5xl">Options that fit your life</h2>
+          <div class="mt-4 h-px w-16 bg-gold"></div>
+        </div>
+        <p class="text-lg leading-relaxed text-black/65">Every program is supervised by Dr. Gaston. We help you choose the one that suits your health and goals.</p>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {programs.map((p) => (
+          <a href={p.href} class="group relative overflow-hidden rounded-md border border-black/10 bg-[#faf6ea]/60 p-8 transition duration-300 hover:-translate-y-1.5 hover:border-gold hover:bg-white hover:shadow-2xl">
+            <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gold transition duration-500 group-hover:scale-x-100"></span>
+            <h3 class="text-3xl font-bold">{p.name}</h3>
+            <p class="mt-2 text-lg text-black/60">{p.text}</p>
+            <span class="mt-8 inline-flex items-center gap-2 font-semibold text-brand-600">Learn more <span class="transition group-hover:translate-x-1.5">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Start your own story" text="Book a consultation and find out which weight loss option fits you." />
+</BaseLayout>

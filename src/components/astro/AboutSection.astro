@@ -1,0 +1,44 @@
+---
+import CareJourney from '../react/CareJourney';
+import { site } from '../../data/site';
+---
+
+<section id="about" class="bg-white py-24 md:py-32">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="grid items-center gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
+      <!-- photo: square, slightly rounded, thin gold frame; zooms softly on hover -->
+      <div class="group relative">
+        <div class="absolute -left-3 -top-3 h-full w-full rounded-md border border-gold/70 transition-transform duration-500 group-hover:-translate-x-1 group-hover:-translate-y-1"></div>
+        <div class="relative aspect-square w-full overflow-hidden rounded-md">
+          <img
+            class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+            src="/images/stock/about-doctor-patient.jpg"
+            alt="Doctor listening to a patient who has stomach discomfort during a consultation"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <div>
+        <p class="eyebrow">About us</p>
+        <h2 class="mt-4 text-4xl font-bold leading-[1.1] md:text-5xl">
+          Care for today.<br />Health for the <span class="italic text-brand-600">long run.</span>
+        </h2>
+        <p class="mt-7 max-w-md leading-relaxed text-black/70">
+          We treat digestive disease in Chicago with personal care and modern technology. Dr. Darrien Gaston has led the practice for more than 25 years.
+        </p>
+        <p class="mt-5 text-sm font-semibold tracking-wide text-black/50">
+          Ulcerative colitis · Crohn’s · Non-surgical weight loss · Telehealth
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-5">
+          <a href="#services" class="btn">Our services</a>
+          <a href={`tel:${site.phone.replace(/-/g, '')}`} class="text-sm font-semibold underline-offset-4 hover:underline">Call {site.phone}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-20 md:mt-24">
+      <CareJourney client:visible />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+import { site } from '../../lib/site';
+import MobileMenu from '../react/MobileMenu';
+---
+
+<header class="sticky top-0 z-50 border-b border-black/5 bg-white/80 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+    <a href="/" class="text-lg font-bold tracking-tight">{site.name}</a>
+    <nav class="hidden gap-6 md:flex">
+      {site.nav.map((item) => (
+        <a href={item.href} class="text-sm font-medium hover:text-brand-600">{item.label}</a>
+      ))}
+    </nav>
+    <!-- React island: only loads JS on small screens -->
+    <MobileMenu client:media="(max-width: 767px)" items={site.nav} />
+  </div>
+</header>

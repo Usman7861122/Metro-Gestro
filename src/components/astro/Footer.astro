@@ -1,0 +1,67 @@
+---
+import { site, services, memberships } from '../../data/site';
+import { legalLinks } from '../../data/legal';
+const tel = (n: string) => `tel:${n.replace(/-/g, '')}`;
+---
+
+<footer class="surface-night-soft text-white/70">
+  <!-- call to action band -->
+  <div class="border-b border-gold/25 bg-gradient-to-r from-white/5 via-transparent to-white/5">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-12 md:flex-row md:items-center">
+      <div>
+        <p class="font-serif text-2xl font-semibold text-white md:text-3xl">Ready to feel better? <span class="gold-text">Book your visit.</span></p>
+        <p class="mt-1 text-white/60">In our Chicago office or by video visit.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href={site.bookingUrl} class="btn-appointment">Appointment</a>
+        <a href={tel(site.phone)} class="text-lg font-semibold text-white hover:text-gold-soft">{site.phone}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1fr]">
+    <div>
+      <img src={site.logo} alt={site.name} class="h-16 w-auto brightness-0 invert" loading="lazy" />
+      <p class="mt-5 max-w-xs text-sm leading-relaxed">Expert digestive care in Chicago with {site.doctor}: personal care, modern technology and virtual visits.</p>
+      <div class="mt-6 flex flex-wrap gap-2">
+        {memberships.map((m) => (
+          <span class="flex h-12 items-center rounded-md bg-white px-2.5"><img src={m.src} alt={m.name} class="max-h-9 w-auto object-contain" loading="lazy" /></span>
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-serif text-lg font-semibold text-white">Navigate</h3>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        {site.nav.map((n) => <li><a href={n.href} class="transition hover:text-gold-soft">{n.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-serif text-lg font-semibold text-white">Services</h3>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        {services.slice(0, 6).map((s) => <li><a href="/services/" class="transition hover:text-gold-soft">{s.title}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-serif text-lg font-semibold text-white">Visit</h3>
+      <address class="mt-4 space-y-2 text-sm not-italic">
+        <p>{site.address[0]}<br />{site.address[1]}</p>
+        <p><a href={tel(site.phone)} class="hover:text-gold-soft">{site.phone}</a><br /><a href={tel(site.phoneAlt)} class="hover:text-gold-soft">{site.phoneAlt}</a></p>
+      </address>
+      <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.address.join(', '))}`} target="_blank" rel="noopener" class="mt-4 inline-block text-sm font-semibold text-gold-soft underline-offset-4 hover:underline">Get directions →</a>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-6 text-xs lg:flex-row">
+      <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+      <nav aria-label="Legal" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        {legalLinks.map((l) => <a href={l.href} class="transition hover:text-gold-soft">{l.label}</a>)}
+        <button type="button" data-cookie-settings class="cursor-pointer transition hover:text-gold-soft">Cookie settings</button>
+      </nav>
+      <a href="/#hero" class="font-semibold text-white/80 transition hover:text-gold-soft">Back to top ↑</a>
+    </div>
+  </div>
+</footer>

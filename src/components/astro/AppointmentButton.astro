@@ -1,0 +1,6 @@
+---
+interface Props { href?: string; label?: string }
+const { href = '/contact', label = 'Book Appointment' } = Astro.props;
+---
+
+<a href={href} class="btn-appointment">{label}</a>

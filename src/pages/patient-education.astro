@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/astro/inner/PageHero.astro';
+import CtaBand from '../components/astro/inner/CtaBand.astro';
+import { guides } from '../data/education';
+import { site } from '../data/site';
+const conditionSlugs = new Set(['colon-polyps', 'diverticulosis', 'minor-rectal-bleeding', 'barretts-esophagus', 'gerd']);
+const groups = [
+  { id: 'tests', title: 'Tests and procedures', text: 'What each test involves and how to get ready.', list: guides.filter((g) => !conditionSlugs.has(g.slug)) },
+  { id: 'conditions', title: 'Conditions', text: 'Common digestive problems, explained simply.', list: guides.filter((g) => conditionSlugs.has(g.slug)) },
+];
+---
+
+<BaseLayout title={`Patient education | ${site.name}`} description="Plain-language guides to colon cancer screening, endoscopy, colon polyps, GERD, Barrett’s esophagus and more from Dr. Gaston’s team in Chicago.">
+  <PageHero eyebrow="Patient information" crumb="Patient education" title="Learn about your digestive health" lede="Our team wants you to understand your care. These short guides explain common tests, conditions and treatments in plain language." image="/images/pages/patient-education-1.jpg" imageAlt="Doctor explaining digestive health to a patient" />
+
+  <section class="bg-[#faf6ea] py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-16 px-5 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <p class="eyebrow">Welcome</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">Knowing more makes care easier</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <p class="mt-7 border-l-2 border-gold pl-5 font-serif text-xl leading-relaxed text-black/85 md:text-2xl">Part of good care is understanding what is happening in your body and what to expect from each test.</p>
+        <div class="mt-6 space-y-4 text-lg leading-relaxed text-black/70">
+          <p>Browse the topics below, or search for the one you need. If something is not clear, or you have a question about your own situation, call us. We are always happy to explain.</p>
+        </div>
+      </div>
+      <div class="group relative pb-6 pr-4">
+        <div class="absolute bottom-2 right-0 h-[calc(100%-1.5rem)] w-[calc(100%-1rem)] rounded-md border border-gold transition duration-500 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+        <div class="img-square relative overflow-hidden shadow-2xl">
+          <img src="/images/pages/patient-education-2.jpg" alt="Digestive system model used for patient teaching" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-night relative overflow-hidden py-24 text-white">
+    <div class="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl"></div>
+    <div class="relative mx-auto max-w-6xl px-5">
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <div>
+          <p class="eyebrow">Topics</p>
+          <h2 class="mt-3 text-3xl font-bold md:text-5xl">Guides from A to Z</h2>
+          <div class="mt-4 h-px w-16 bg-gold"></div>
+        </div>
+        <div class="w-full md:w-80">
+          <label for="guide-filter" class="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">Search guides</label>
+          <div class="relative mt-2">
+            <svg viewBox="0 0 24 24" class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input id="guide-filter" type="search" placeholder="For example: colonoscopy" autocomplete="off" class="w-full rounded-md border border-white/30 bg-white/[0.07] py-3 pl-11 pr-4 text-white placeholder:text-white/40 focus:border-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/50" />
+          </div>
+        </div>
+      </div>
+
+      {groups.map((grp) => (
+        <div class="mt-14" data-group>
+          <div class="flex items-baseline gap-4">
+            <h3 class="font-serif text-2xl font-semibold text-gold-soft">{grp.title}</h3>
+            <span class="hidden text-white/55 sm:inline">{grp.text}</span>
+          </div>
+          <div class="mt-3 h-px bg-white/15"></div>
+          <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {grp.list.map((e) => (
+              <a href={`/patient-education/${e.slug}/`} data-guide data-text={`${e.title} ${e.card}`.toLowerCase()} class="group relative block overflow-hidden rounded-md border border-white/15 bg-white/[0.06] p-6 transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-white/10">
+                <span class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 transition group-hover:opacity-100"></span>
+                <h4 class="text-xl font-semibold text-white">{e.title}</h4>
+                <p class="mt-2 leading-relaxed text-white/70">{e.card}</p>
+                <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold-soft">Read guide <span class="transition group-hover:translate-x-1.5">→</span></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p id="guide-empty" class="mt-14 hidden text-lg text-white/70">No guide matches that search. Try a shorter word, or call us and we will help: <a href={`tel:${site.phone.replace(/-/g, '')}`} class="font-semibold text-gold-soft underline underline-offset-4">{site.phone}</a>.</p>
+    </div>
+  </section>
+
+  <section class="bg-white py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-16 px-5 lg:grid-cols-[1fr_1.1fr]">
+      <div class="group relative pb-6 pl-4">
+        <div class="absolute bottom-2 left-0 h-[calc(100%-1.5rem)] w-[calc(100%-1rem)] rounded-md border border-gold transition duration-500 group-hover:-translate-x-2 group-hover:translate-y-2"></div>
+        <div class="img-square relative overflow-hidden shadow-2xl">
+          <img src="/images/pages/patient-education-3.jpg" alt="Patient asking a doctor questions" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Still have questions?</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">Ask us anything</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <p class="mt-6 text-lg leading-relaxed text-black/70">Reading is a good start, but your situation is personal. Call our office or book a visit, in person or by telehealth, and Dr. Gaston will go through it with you.</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href={site.bookingUrl} class="btn-appointment">Book an appointment</a>
+          <a href="/services/" class="btn border-ink/30 text-ink hover:border-gold">See our services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('guide-filter') as HTMLInputElement | null;
+  if (input) {
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-guide]')];
+    const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')];
+    const empty = document.getElementById('guide-empty');
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      cards.forEach((c) => c.classList.toggle('hidden', !!q && !(c.dataset.text ?? '').includes(q)));
+      groups.forEach((g) => g.classList.toggle('hidden', !g.querySelector('[data-guide]:not(.hidden)')));
+      empty?.classList.toggle('hidden', groups.some((g) => !g.classList.contains('hidden')));
+    });
+  }
+</script>

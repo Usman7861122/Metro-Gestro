@@ -1,0 +1,70 @@
+---
+interface Step { title: string; text: string }
+interface Props { eyebrow?: string; title: string; text?: string; items: Step[]; id?: string }
+const { eyebrow = 'The process', title, text, items, id } = Astro.props;
+const n = items.length;
+---
+
+<section id={id} class="surface-night relative scroll-mt-32 overflow-hidden py-24 text-white md:py-28">
+  <div class="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-gold/10 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-48 -left-32 h-[26rem] w-[26rem] rounded-full bg-white/5 blur-3xl"></div>
+  <div class="relative mx-auto max-w-6xl px-5">
+    <div class="grid items-end gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+      <div>
+        <p class="eyebrow">{eyebrow}</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">{title}</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+      </div>
+      {text && <p class="text-lg leading-relaxed text-white/75">{text}</p>}
+    </div>
+
+    <ol class="stepper mt-14 grid gap-10 lg:gap-6 lg:[grid-template-columns:repeat(var(--n),minmax(0,1fr))]" data-stepper style={`--n:${n}`}>
+      {items.map((st, i) => (
+        <li class="step relative flex flex-col pl-14 lg:pl-0 lg:pt-16" style={`--i:${i}`}>
+          <span class="node absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full border font-serif text-base font-bold">{i + 1}</span>
+          {i < n - 1 && <span class="seg" aria-hidden="true"><span class="seg-fill"></span></span>}
+          <div class="card flex-1 rounded-md border border-white/15 bg-white/[0.05] p-6 transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-white/[0.09]">
+            <span class="numeral font-serif text-6xl font-bold leading-none" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mt-4 text-xl font-semibold text-white">{st.title}</h3>
+            <p class="mt-2 leading-relaxed text-white/70">{st.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .numeral { color: transparent; -webkit-text-stroke: 1px rgb(201 162 75 / 0.85); }
+  .card:hover .numeral { -webkit-text-stroke-color: var(--color-gold-soft); }
+
+  /* connector between steps: vertical on phones, horizontal on desktop */
+  .seg { position: absolute; background: rgb(255 255 255 / 0.18); left: 1.25rem; top: 2.5rem; bottom: -2.5rem; width: 1px; overflow: hidden; }
+  .seg-fill { position: absolute; inset: 0; background: var(--color-gold); transform: scaleY(1); transform-origin: top; }
+  @media (min-width: 1024px) {
+    .seg { left: 2.5rem; right: -1.5rem; top: 1.25rem; bottom: auto; width: auto; height: 1px; }
+    .seg-fill { transform: scaleX(1); transform-origin: left; }
+  }
+
+  .node { background: var(--color-gold); color: #0a0a0f; border-color: var(--color-gold); box-shadow: 0 0 0 6px rgb(201 162 75 / 0.14); transition: background-color .5s, color .5s, border-color .5s, box-shadow .5s; }
+
+  /* scroll-in animation, armed by the script so no-JS visitors still see everything */
+  .armed .node { background: #0e1424; color: #fff; border-color: rgb(255 255 255 / 0.45); box-shadow: none; }
+  .armed .seg-fill { transform: scaleY(0); }
+  .armed.is-in .node { background: var(--color-gold); color: #0a0a0f; border-color: var(--color-gold); box-shadow: 0 0 0 6px rgb(201 162 75 / 0.14); transition-delay: calc(var(--i) * 0.6s); }
+  .armed.is-in .seg-fill { transform: none; transition: transform .6s linear; transition-delay: calc(var(--i) * 0.6s); }
+  @media (min-width: 1024px) { .armed .seg-fill { transform: scaleX(0); } .armed.is-in .seg-fill { transform: none; } }
+</style>
+
+<script>
+  const lists = document.querySelectorAll<HTMLElement>('[data-stepper]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  lists.forEach((el) => {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    el.classList.add('armed');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { el.classList.add('is-in'); io.disconnect(); } });
+    }, { threshold: 0.3 });
+    io.observe(el);
+  });
+</script>

@@ -1,0 +1,22 @@
+---
+import { site } from '../../data/site';
+---
+
+<section id="obesity" class="surface-night-soft py-24 text-white">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
+    <div>
+      <p class="eyebrow">Metabolic health</p>
+      <h2 class="mt-3 text-3xl font-bold md:text-5xl">Obesity Is a <span class="gold-text">Disease</span></h2>
+      <div class="mt-3 h-px w-16 bg-gold"></div>
+      <p class="mt-6 leading-relaxed text-white/80">
+        Obesity is not a lack of willpower. It is a medical condition, and it can be treated. Metabolic health is a main focus of our practice.
+        Call for a consultation and we will build a plan made for you, with safe non-surgical options.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={`tel:${site.phone.replace(/-/g, '')}`} class="btn border-white/70 text-white">Call {site.phone}</a>
+        <a href={site.bookingUrl} class="btn-appointment">Book an appointment</a>
+      </div>
+    </div>
+    <img class="img-square border border-gold/40" src="/images/stock/obesity-nutrition-consult.jpg" alt="Doctor talking kindly with a patient about weight and nutrition" loading="lazy" />
+  </div>
+</section>

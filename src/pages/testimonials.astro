@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/astro/inner/PageHero.astro';
+import CtaBand from '../components/astro/inner/CtaBand.astro';
+import { testimonials, site } from '../data/site';
+const initials = (n: string) => n.split(' ').map((p) => p[0]).join('').slice(0, 2).toUpperCase();
+const [feature, ...rest] = testimonials;
+---
+
+<BaseLayout title={`Patient testimonials | ${site.name}`} description="Read what patients say about Dr. Darrien Gaston and the team at Metropolitan Gastroenterology Consultants in Chicago.">
+  <PageHero eyebrow="Patient information" crumb="Testimonials" title="Patients tell us they feel in good hands" lede="Nothing says more about our care than the words of the people we treat." image="/images/pages/testimonials-1.jpg" imageAlt="Happy patient shaking hands with her doctor" />
+
+  <section class="bg-[#faf6ea] py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-16 px-5 lg:grid-cols-[0.9fr_1.3fr]">
+      <div class="surface-night relative overflow-hidden rounded-md border border-gold/40 p-10 text-center text-white shadow-2xl">
+        <svg viewBox="0 0 24 24" class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 text-gold/10" fill="none" stroke="currentColor" stroke-width="0.8" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6.5" /></svg>
+        <p class="relative gold-text font-serif text-8xl font-bold">4.5</p>
+        <div class="relative mt-1 text-2xl tracking-widest text-gold" aria-label="4.5 out of 5 stars">★★★★★</div>
+        <p class="relative mt-3 text-white/75">Average from 51 Google reviews</p>
+        <a href="/contact-us/" class="btn relative mt-7 border-gold/60 text-white hover:border-gold">Share your feedback</a>
+      </div>
+      <div>
+        <p class="eyebrow">What patients say</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">Calm, clear and professional</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <p class="mt-7 border-l-2 border-gold pl-5 font-serif text-xl leading-relaxed text-black/85 md:text-2xl">We listen, we explain, and we make hard things feel manageable.</p>
+        <p class="mt-6 text-lg leading-relaxed text-black/70">Many people come to us nervous about a test or worried about symptoms. Over and over, they tell us the same things. Here are a few of their words.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-24">
+    <div class="mx-auto grid max-w-6xl gap-6 px-5 lg:grid-cols-[1.2fr_1fr]">
+      <figure class="surface-night relative flex flex-col justify-between overflow-hidden rounded-md border border-gold/40 p-9 text-white md:p-12">
+        <span aria-hidden="true" class="pointer-events-none absolute -right-2 -top-8 font-serif text-[16rem] leading-none text-gold/15">”</span>
+        <div class="relative">
+          <div class="text-xl tracking-widest text-gold" aria-label="5 stars">★★★★★</div>
+          <blockquote class="mt-6 font-serif text-2xl leading-snug md:text-3xl">{feature.text}</blockquote>
+        </div>
+        <figcaption class="relative mt-10 flex items-center gap-3">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full border border-gold bg-gold/10 font-semibold text-gold-soft">{initials(feature.name)}</span>
+          <span><span class="block font-semibold">{feature.name}</span><span class="text-xs uppercase tracking-widest text-white/55">Verified Google review</span></span>
+        </figcaption>
+      </figure>
+      <div class="grid gap-6">
+        {rest.map((t) => (
+          <figure class="group relative overflow-hidden rounded-md border border-black/10 bg-[#faf6ea]/60 p-8 transition duration-300 hover:-translate-y-1 hover:border-gold hover:bg-white hover:shadow-xl">
+            <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gold transition duration-500 group-hover:scale-x-100"></span>
+            <div class="tracking-widest text-gold" aria-label="5 stars">★★★★★</div>
+            <blockquote class="mt-4 font-serif text-xl leading-snug">{t.text}</blockquote>
+            <figcaption class="mt-5 flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full border border-gold bg-gold/10 text-sm font-semibold text-brand-600">{initials(t.name)}</span>
+              <span><span class="block font-semibold">{t.name}</span><span class="text-xs uppercase tracking-widest text-black/50">Verified Google review</span></span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-night relative overflow-hidden py-24 text-white">
+    <div class="pointer-events-none absolute -right-32 -top-20 h-96 w-96 rounded-full bg-gold/10 blur-3xl"></div>
+    <div class="relative mx-auto grid max-w-6xl items-center gap-16 px-5 lg:grid-cols-2">
+      <div class="grid grid-cols-2 gap-5">
+        <div class="img-square overflow-hidden border border-gold/40 shadow-2xl"><img src="/images/pages/testimonials-2.jpg" alt="Doctor and patient smiling together" loading="lazy" class="h-full w-full object-cover" /></div>
+        <div class="img-square mt-12 overflow-hidden border border-gold/40 shadow-2xl"><img src="/images/pages/testimonials-3.jpg" alt="Relaxed patient after a successful visit" loading="lazy" class="h-full w-full object-cover" /></div>
+      </div>
+      <div>
+        <p class="eyebrow">Share your experience</p>
+        <h2 class="mt-3 text-3xl font-bold md:text-5xl">Your feedback helps others</h2>
+        <div class="mt-4 h-px w-16 bg-gold"></div>
+        <p class="mt-6 text-lg leading-relaxed text-white/80">If we have cared for you, a short review helps other patients choose with confidence. Thank you for trusting us with your health.</p>
+        <a href="/contact-us/" class="btn-appointment mt-8">Contact our office</a>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

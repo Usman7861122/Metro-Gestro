@@ -1,0 +1,7 @@
+---
+import ArticlePage from '../components/astro/inner/ArticlePage.astro';
+import { articleBySlug } from '../data/articles';
+const a = articleBySlug['chronic-constipation-and-abdominal-pain-specialist-chicago'];
+---
+
+<ArticlePage a={a} />
