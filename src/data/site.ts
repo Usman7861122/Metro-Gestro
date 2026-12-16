@@ -16,7 +16,7 @@ export const site = {
     { label: 'Home', href: '/#hero' },
     { label: 'About', href: '/about/' },
     { label: 'Services', href: '/services/' },
-    { label: 'Dr. Gaston', href: '/about/#meet' },
+    { label: 'Dr. Gaston', href: '/dr-darrien-gaston/' },
     { label: 'Blog', href: '/blog/' },
     { label: 'Contact', href: '/contact-us/' },
     { label: 'Location', href: '/contact-us/#location' },
@@ -35,7 +35,7 @@ export const menu: MenuItem[] = [
   {
     label: 'About', href: '/about/', blurb: 'Meet the doctor and the team behind your care.', cols: 1,
     children: [
-      { label: 'Meet Dr. Gaston', href: '/about/#meet', text: 'Training, boards and approach to care' },
+      { label: 'Meet Dr. Gaston', href: '/dr-darrien-gaston/', text: 'Training, boards and approach to care' },
       { label: 'Associations', href: '/about/#associations', text: 'Societies and memberships' },
       { label: 'Awards & Recognitions', href: '/about/#awards', text: 'Honors and accreditation' },
       { label: 'Virtual Office Visits', href: '/about/#virtual', text: 'See the doctor from home' },

@@ -1,13 +1,13 @@
 ---
 import { site } from '../../../data/site';
 import { nearbyLine } from '../../../data/local';
-interface Props { eyebrow: string; title: string; lede?: string; image: string; imageAlt?: string; nearby?: boolean; crumb?: string }
-const { eyebrow, title, lede, image, imageAlt = '', nearby = true, crumb } = Astro.props;
+interface Props { eyebrow: string; title: string; lede?: string; image: string; imageAlt?: string; nearby?: boolean; crumb?: string; position?: string }
+const { eyebrow, title, lede, image, imageAlt = '', nearby = true, crumb, position = 'center' } = Astro.props;
 const tel = `tel:${site.phone.replace(/-/g, '')}`;
 ---
 
 <section class="relative isolate overflow-hidden text-white">
-  <img src={image} alt={imageAlt} class="absolute inset-0 -z-20 h-full w-full object-cover" fetchpriority="high" />
+  <img src={image} alt={imageAlt} class="absolute inset-0 -z-20 h-full w-full object-cover" style={`object-position:${position}`} fetchpriority="high" />
   <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#1b2742]/95 via-[#1b2742]/80 to-[#1b2742]/40"></div>
   <div class="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_85%_0%,rgba(201,162,75,.22),transparent_70%)]"></div>
 
